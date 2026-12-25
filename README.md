@@ -89,7 +89,9 @@ node --env-file="$HOME/.config/cars-base/mcp.env" /absolute/path/to/cars-base-mc
 | list_modifications | Модификации конфигурации |
 | get_modification_details | Характеристики и опции конкретной модификации |
 
-Поиск работает по ID, возвращаемым предыдущими запросами. Списки ограничены 25 записями на вызов. Нет произвольных запросов к базе, выгрузок файлов или операций записи.
+Поиск работает по ID, возвращаемым предыдущими запросами. Списки возвращают `data` и `meta` (номер страницы, размер, число полученных записей, общее число доступных записей, признак демо). Начинайте с `page=1`, увеличивайте номер страницы, не меняя `pageSize`; завершайте, когда `count=0` или `page × pageSize >= total`. Максимум 25 записей на вызов (по умолчанию 10). Пустой список или `data: null` в деталях означает, что запись не найдена в доступном каталоге; не следует додумывать отсутствующие поля.
+
+Начиная с версии 0.1.1, каждый инструмент также объявляет `outputSchema` и возвращает структурированный JSON (`structuredContent`) вместе с прежним текстовым JSON. Нет произвольных запросов к базе, выгрузок файлов или операций записи. Доступ и ограничения демо не меняются.
 
 Пример запроса агенту: «Через cars-base найди BMW 3 серии, выбери подходящее поколение и покажи технические характеристики конкретной модификации. Не выдумывай отсутствующие сведения».
 
@@ -99,11 +101,11 @@ node --env-file="$HOME/.config/cars-base/mcp.env" /absolute/path/to/cars-base-mc
 npm test
 ```
 
-Тесты используют реальное публичное API с демо-ключом и отдельным заведомо неверным ключом, проверяют MCP-инициализацию, 7 инструментов, получение модификации и ограничение доступа.
+Тесты используют реальное публичное API с демо-ключом и отдельным заведомо неверным ключом. Проверяют MCP-инициализацию, схемы всех 7 инструментов, совпадение структурированного и текстового JSON, пагинацию и границу 50 марок, получение модификации, неизвестные ID и ограничение доступа.
 
 ## English
 
-Install Node.js 22+, clone this repository, and run `npm ci --ignore-scripts` in its root directory. Configure your MCP client to run `node /absolute/path/to/cars-base-mcp/server.mjs` (stdio). The default is the existing Cars Base demo. For paid access, set `CARS_BASE_TOKEN` in a private environment file outside the repository and launch Node with `--env-file=/absolute/private/path`. No tokens should be committed. The MCP server is a read-only wrapper around the existing public HTTPS REST API; existing demo restrictions and API limits still apply.
+Install Node.js 22+, clone this repository, and run `npm ci --ignore-scripts` in its root directory. Configure your MCP client to run `node /absolute/path/to/cars-base-mcp/server.mjs` (stdio). The default is the existing Cars Base demo. For paid access, set `CARS_BASE_TOKEN` in a private environment file outside the repository and launch Node with `--env-file=/absolute/private/path`. No tokens should be committed. The MCP server is a read-only wrapper around the existing public HTTPS REST API; existing demo restrictions and API limits still apply. Since v0.1.1, tools declare output schemas and return structured JSON alongside the original text JSON. Lists expose page, pageSize, count, total and demoMode metadata; unknown IDs return an empty list or null detail. Missing attributes are not inferred.
 
 ## License / Лицензия
 

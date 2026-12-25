@@ -18,19 +18,28 @@ async function connect(key) {
 async function call(client, name, args = {}) {
   const res = await client.callTool({ name, arguments: args })
   assert.ok(!res.isError, JSON.stringify(res))
-  return JSON.parse(res.content[0].text)
+  const data = JSON.parse(res.content[0].text)
+  assert.deepEqual(res.structuredContent, data)
+  return data
 }
 test('MCP initialization, status and bounded demo catalogue traversal', { timeout: 90000 }, async () => {
   const client = await connect('test')
   try {
     const list = await client.listTools()
     assert.equal(list.tools.length, 7)
+    assert.ok(list.tools.every(t => t.outputSchema?.type === 'object'))
+    assert.ok(list.tools.every(t => t.annotations?.readOnlyHint === true && t.annotations?.destructiveHint === false))
+    assert.ok(list.tools.every(t => Object.values(t.inputSchema.properties ?? {}).every(p => p.description)))
     assert.ok(list.tools.every(t => !Object.hasOwn(t.inputSchema.properties ?? {}, 'token')))
     const status = await call(client, 'catalog_status')
     assert.ok(status.counts.modifications > 0)
     const marks = await call(client, 'list_marks', { pageSize: 5 })
     assert.equal(marks.data.length, 5)
     assert.equal(marks.meta.demoMode, true)
+    assert.equal(marks.meta.total, 50)
+    const secondPage = await call(client, 'list_marks', { page: 2, pageSize: 5 })
+    assert.equal(secondPage.meta.page, 2)
+    assert.ok(secondPage.data.every(row => !marks.data.some(first => row.id === first.id)))
     const mark = marks.data[0].id
     const models = await call(client, 'list_models', { mark_id: mark, pageSize: 5 })
     assert.ok(models.data.length)
@@ -42,6 +51,12 @@ test('MCP initialization, status and bounded demo catalogue traversal', { timeou
     assert.ok(mods.data.length)
     const detail = await call(client, 'get_modification_details', { modification_id: mods.data[0].id })
     assert.equal(detail.data.id, mods.data[0].id)
+    const unknown = await call(client, 'get_modification_details', { modification_id: 'NONEXISTENT-MCP' })
+    assert.equal(unknown.data, null)
+    assert.equal(unknown.meta.count, 0)
+    const empty = await call(client, 'list_models', { mark_id: 'NONEXISTENT-MCP' })
+    assert.deepEqual(empty.data, [])
+    assert.equal(empty.meta.total, 0)
     const invalid = await client.callTool({ name: 'list_marks', arguments: { pageSize: 1000 } })
     assert.equal(invalid.isError, true)
   } finally { await client.close() }

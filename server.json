@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.blanzh/cars-base-mcp",
+  "title": "Cars Base MCP",
+  "description": "Read-only vehicle catalogue: makes, models, generations, trims and specifications.",
+  "repository": {
+    "url": "https://github.com/blanzh/cars-base-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://cars-base.ru/mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "cars-base-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CARS_BASE_TOKEN",
+          "description": "Optional Cars Base API key. Omit for the limited free demo.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 {
   "name": "cars-base-mcp",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Read-only MCP server for the Cars Base REST API",
   "engines": {
@@ -20,5 +19,25 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/blanzh/cars-base-mcp.git"
+  },
+  "bin": {
+    "cars-base-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "mcpName": "io.github.blanzh/cars-base-mcp",
+  "keywords": [
+    "mcp",
+    "cars",
+    "automotive",
+    "car-catalog",
+    "vehicle-data",
+    "model-context-protocol"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

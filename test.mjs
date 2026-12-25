@@ -70,3 +70,16 @@ test('invalid key is rejected without echoing the key', { timeout: 30000 }, asyn
     assert.ok(!JSON.stringify(res).includes(key))
   } finally { await client.close() }
 })
+
+test('details with an explicitly null optional group name remain readable', { timeout: 30000 }, async () => {
+  const client = await connect('test')
+  try {
+    // This demo record has historically returned group_name: null.
+    const detail = await call(client, 'get_modification_details', {
+      modification_id: '24990684__20391264'
+    })
+    assert.equal(detail.data.id, '24990684__20391264')
+    assert.equal(detail.data.model_id, 'ABARTH_695')
+    assert.ok(detail.data.group_name == null || typeof detail.data.group_name === 'string')
+  } finally { await client.close() }
+})

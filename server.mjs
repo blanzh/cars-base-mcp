@@ -80,15 +80,16 @@ const listMeta = z.looseObject({
   ...timing
 })
 const listOutput = row => z.looseObject({ data: z.array(row).max(25), meta: listMeta })
-const label = z.string().optional()
-const year = z.union([z.number().int(), z.string()]).optional()
+// Optional upstream fields can be absent or explicitly null. Preserve both.
+const label = z.string().nullish()
+const year = z.union([z.number().int(), z.string()]).nullish()
 const makeRow = z.looseObject({ id: outputId, name: label, cyrillic_name: label, country: label, year_from: year, year_to: year })
 const modelRow = z.looseObject({ id: outputId, mark_id: outputId, name: label, cyrillic_name: label, year_from: year, year_to: year })
 const generationRow = z.looseObject({ id: outputId, model_id: outputId, mark_id: outputId, name: label, year_from: year, year_to: year })
-const configurationRow = z.looseObject({ id: outputId, generation_id: outputId, model_id: outputId, mark_id: outputId, name: label, body_type: label, doors_count: z.union([z.number(), z.string()]).optional() })
+const configurationRow = z.looseObject({ id: outputId, generation_id: outputId, model_id: outputId, mark_id: outputId, name: label, body_type: label, doors_count: z.union([z.number(), z.string()]).nullish() })
 const modificationFields = { id: outputId, configuration_id: outputId, generation_id: outputId, model_id: outputId, mark_id: outputId, name: label, group_name: label }
 const modRow = z.looseObject(modificationFields)
-const optionalAttributes = z.record(z.string(), z.unknown()).optional()
+const optionalAttributes = z.record(z.string(), z.unknown()).nullish()
 const detailOutput = z.looseObject({
   data: z.looseObject({
     ...modificationFields,

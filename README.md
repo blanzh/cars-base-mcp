@@ -10,13 +10,13 @@ Read-only MCP server for the [Cars Base REST API](https://cars-base.ru/api2). Co
 
 ## Установка
 
-После публикации npm-пакета его можно запускать без клонирования репозитория.
+Пакет опубликован в npm; его можно запускать без клонирования репозитория.
 
 ```bash
-npx -y cars-base-mcp@0.1.0
+npx -y cars-base-mcp@0.1.1
 ```
 
-Для Codex CLI: `codex mcp add cars-base -- npx -y cars-base-mcp@0.1.0`. Для Claude Code: `claude mcp add --transport stdio cars-base -- npx -y cars-base-mcp@0.1.0`.
+Для Codex CLI: `codex mcp add cars-base -- npx -y cars-base-mcp@0.1.1`. Для Claude Code: `claude mcp add --transport stdio cars-base -- npx -y cars-base-mcp@0.1.1`.
 
 ### Установка из GitHub
 

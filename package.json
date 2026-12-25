@@ -1,6 +1,6 @@
 {
   "name": "cars-base-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Read-only MCP server for the Cars Base REST API",
   "engines": {
@@ -27,7 +27,8 @@
   "files": [
     "server.mjs",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "examples/node.mjs"
   ],
   "mcpName": "io.github.blanzh/cars-base-mcp",
   "keywords": [

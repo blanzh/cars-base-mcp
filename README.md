@@ -13,10 +13,10 @@ Read-only MCP server for the [Cars Base REST API](https://cars-base.ru/api2). Co
 Пакет опубликован в npm; его можно запускать без клонирования репозитория.
 
 ```bash
-npx -y cars-base-mcp@0.1.1
+npx -y cars-base-mcp@0.1.2
 ```
 
-Для Codex CLI: `codex mcp add cars-base -- npx -y cars-base-mcp@0.1.1`. Для Claude Code: `claude mcp add --transport stdio cars-base -- npx -y cars-base-mcp@0.1.1`.
+Для Codex CLI: `codex mcp add cars-base -- npx -y cars-base-mcp@0.1.2`. Для Claude Code: `claude mcp add --transport stdio cars-base -- npx -y cars-base-mcp@0.1.2`.
 
 ### Установка из GitHub
 
@@ -117,6 +117,8 @@ npm run example -- BMW BMW_3ER
 Начиная с версии 0.1.1, каждый инструмент также объявляет `outputSchema` и возвращает структурированный JSON (`structuredContent`) вместе с прежним текстовым JSON. Нет произвольных запросов к базе, выгрузок файлов или операций записи. Доступ и ограничения демо не меняются.
 
 Пример запроса агенту: «Через cars-base найди BMW 3 серии, выбери подходящее поколение и покажи технические характеристики конкретной модификации. Не выдумывай отсутствующие сведения».
+
+В версии 0.1.2 исправлена обработка полей, для которых API возвращает `null`, и добавлен рабочий пример интеграции.
 
 ## Tests
 

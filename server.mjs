@@ -57,7 +57,7 @@ async function callApi(path, params = {}, authenticated = true) {
   }
 }
 
-const server = new McpServer({ name: 'cars-base', version: '0.1.1' })
+const server = new McpServer({ name: 'cars-base', version: '0.1.2' })
 const id = z.string().trim().min(1).max(160).regex(/^[A-Za-z0-9_\-.:]+$/)
 const page = {
   page: z.number().int().min(1).max(100000).default(1).describe('One-based page number; increment by 1 to fetch subsequent pages of the same parent ID.'),

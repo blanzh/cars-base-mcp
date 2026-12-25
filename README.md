@@ -1,5 +1,9 @@
 # Cars Base MCP
 
+[![Cars Base MCP quality score on Glama](https://glama.ai/mcp/servers/blanzh/cars-base-mcp/badges/score.svg)](https://glama.ai/mcp/servers/blanzh/cars-base-mcp)
+
+Browse the seven tools and review the quality score on [Glama](https://glama.ai/mcp/servers/blanzh/cars-base-mcp), or test the server using [MCP Inspector](https://glama.ai/mcp/inspector). Published package: [cars-base-mcp](https://www.npmjs.com/package/cars-base-mcp).
+
 Read-only MCP server for the [Cars Base REST API](https://cars-base.ru/api2). Connect car catalog data to Codex, Claude Code, Cursor and other MCP clients.
 
 [Описание и инструкция на сайте](https://cars-base.ru/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp)
